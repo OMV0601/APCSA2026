@@ -1,17 +1,3 @@
-"""
-feature1_nav.py — Slide navigation via hand swipe.
-
-Swipe right → Right Arrow key (next slide)
-Swipe left  → Left Arrow key  (previous slide)
-
-IMPORTANT: click on your presentation app FIRST to give it focus,
-then Alt+Tab back won't be needed — pyautogui sends keys to whatever
-window is currently focused. You can keep this webcam window visible
-but make sure your slides app received the last click.
-
-Press Q to quit.
-"""
-
 import cv2
 import pyautogui
 
@@ -19,7 +5,6 @@ from hand_tracker import HandTracker
 from gesture_detector import GestureDetector
 from config import CAMERA_INDEX, CAMERA_WIDTH, CAMERA_HEIGHT
 
-# Prevent pyautogui from throwing an exception if the cursor hits a screen corner
 pyautogui.FAILSAFE = False
 
 
@@ -48,8 +33,8 @@ def main():
         print(f"ERROR: Cannot open camera {CAMERA_INDEX}")
         return
 
-    tracker  = HandTracker()
-    detector = GestureDetector()
+    tracker      = HandTracker()
+    detector     = GestureDetector()
     last_gesture = None
 
     print("Swipe navigation active. Press Q to quit.")
@@ -64,20 +49,17 @@ def main():
 
         if landmarks is not None:
             gesture = detector.detect_swipe(landmarks)
-
             if gesture == 'swipe_right':
                 pyautogui.press('right')
-                last_gesture = 'SWIPE RIGHT →'
-                print("→ Next slide")
+                last_gesture = 'SWIPE RIGHT'
             elif gesture == 'swipe_left':
                 pyautogui.press('left')
-                last_gesture = 'SWIPE LEFT ←'
-                print("← Prev slide")
+                last_gesture = 'SWIPE LEFT'
         else:
             detector.reset()
 
         draw_debug(annotated, last_gesture, status="Hand detected" if landmarks else "No hand")
-        cv2.imshow("Feature 1 — Navigation", annotated)
+        cv2.imshow("Feature 1 - Navigation", annotated)
 
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
